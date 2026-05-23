@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: source_retail
+    database: online-retail-analytics-dbt
+    schema: raw_online_retail
+    tables:
+      - name: online_retail_data

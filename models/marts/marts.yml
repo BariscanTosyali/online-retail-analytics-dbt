@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Müşteri bazlı CLV, Churn durumu ve değer segmentasyonu bilgilerini barındıran ana boyut tablosu."
+    columns:
+      - name: customer_id
+        description: "Müşterinin benzersiz kimlik numarası."
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_segment
+        description: "Müşterinin toplam harcamasına göre atanan değer grubu."
+        tests:
+          - accepted_values:
+              values: ['VIP Customer', 'High Value', 'Medium Value', 'Low Value']
+
+  - name: fct_orders
+    description: "Fatura seviyesinde sipariş tutarlarını ve iade durumlarını tutan olgu tablosu."
+    columns:
+      - name: invoice_no
+        description: "Faturanın benzersiz numarası."
+        tests:
+          - not_null
